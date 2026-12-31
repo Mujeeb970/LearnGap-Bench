@@ -1,0 +1,1812 @@
+[
+  {
+    "answer_type": "integer",
+    "domain": "Programming",
+    "gold": "x+a if x>=t else x-b",
+    "invariant": "For initial value {x}, subtract {b} when below {t}; in all other cases add {a}. Final value?",
+    "labels": [
+      "strict threshold",
+      "reversed branch",
+      "always increment",
+      "always decrement"
+    ],
+    "level": "foundation",
+    "mutants": [
+      "x+a if x>t else x-b",
+      "x-b if x>=t else x+a",
+      "x+a",
+      "x-b"
+    ],
+    "name": "branch_update",
+    "prompt": "x={x}; if x >= {t}, add {a}; otherwise subtract {b}. Final x?",
+    "ranges": {
+      "a": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "b": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "t": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "x": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ]
+    },
+    "transfer": "A controller starts at {x}. At or above {t} it increases by {a}, otherwise decreases by {b}. Final value?"
+  },
+  {
+    "answer_type": "integer",
+    "domain": "Programming",
+    "gold": "max(0,(e-s+k-1)//k)",
+    "invariant": "Count ticks starting at {s}, stepping by {k}, strictly below {e}.",
+    "labels": [
+      "floor count",
+      "ignore stride",
+      "include endpoint",
+      "omit final event"
+    ],
+    "level": "foundation",
+    "mutants": [
+      "max(0,(e-s)//k)",
+      "max(0,e-s)",
+      "max(0,(e-s)//k+1)",
+      "max(0,(e-s-1)//k)"
+    ],
+    "name": "range_count",
+    "prompt": "How many iterations does range({s}, {e}, {k}) execute?",
+    "ranges": {
+      "e": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "k": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "s": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "transfer": "A scheduler triggers at tick {s}, repeats every {k}, and stops before tick {e}. Count events."
+  },
+  {
+    "answer_type": "integer",
+    "domain": "Programming",
+    "gold": "x//d",
+    "invariant": "From {x} records, count only complete groups of size {d}.",
+    "labels": [
+      "ceiling",
+      "remainder",
+      "extra group",
+      "off-by-one numerator"
+    ],
+    "level": "foundation",
+    "mutants": [
+      "(x+d-1)//d",
+      "x%d",
+      "x//d+1",
+      "(x+1)//d"
+    ],
+    "name": "floor_division",
+    "prompt": "Compute Python integer division {x} // {d}.",
+    "ranges": {
+      "d": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "x": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ]
+    },
+    "transfer": "A batch processor fills groups of {d} from {x} records; discard any incomplete batch. How many full batches?"
+  },
+  {
+    "answer_type": "boolean",
+    "domain": "Programming",
+    "gold": "x%d==0",
+    "invariant": "Can exactly {x} be split into full packs of size {d}, without leftovers?",
+    "labels": [
+      "one remainder",
+      "size comparison",
+      "only first multiple",
+      "wrong divisor"
+    ],
+    "level": "foundation",
+    "mutants": [
+      "x%d==1",
+      "x>=d",
+      "x==d",
+      "x%(d+1)==0"
+    ],
+    "name": "modulo_test",
+    "prompt": "Is {x} % {d} == 0? Answer true or false.",
+    "ranges": {
+      "d": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "x": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    "transfer": "A shipment of {x} must fit into identical packs of {d} with none left. Is this possible?"
+  },
+  {
+    "answer_type": "integer",
+    "domain": "Programming",
+    "gold": "a*(b+c)",
+    "invariant": "There are {a} jobs; each requires {c} setups and {b} subtasks. Total?",
+    "labels": [
+      "setup once",
+      "add loop counts",
+      "omit setup",
+      "setup at wrong level"
+    ],
+    "level": "intermediate",
+    "mutants": [
+      "a*b+c",
+      "a+b+c",
+      "a*b",
+      "(a+c)*b"
+    ],
+    "name": "nested_iterations",
+    "prompt": "An outer loop runs {a} times and inner loop {b} times per outer. One action per inner iteration plus {c} actions per outer. Total actions?",
+    "ranges": {
+      "a": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "b": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "c": [
+        0,
+        1,
+        2
+      ]
+    },
+    "transfer": "A batch has {a} jobs, each with {b} subtasks and {c} setup actions. Total actions?"
+  },
+  {
+    "answer_type": "integer",
+    "domain": "Programming",
+    "gold": "[a,b,c,d][i]",
+    "invariant": "Read the element at zero-based offset {i} from [{a},{b},{c},{d}].",
+    "labels": [
+      "one-based",
+      "shift right",
+      "reverse indexing",
+      "return index"
+    ],
+    "level": "intermediate",
+    "mutants": [
+      "[a,b,c,d][i-1]",
+      "[a,b,c,d][i+1]",
+      "[a,b,c,d][3-i]",
+      "i"
+    ],
+    "name": "array_index",
+    "prompt": "Given xs=[{a},{b},{c},{d}], what is xs[{i}] in zero-based indexing?",
+    "ranges": {
+      "a": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "b": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "c": [
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "d": [
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "i": [
+        1,
+        2
+      ]
+    },
+    "transfer": "A four-slot register stores [{a},{b},{c},{d}]; read offset {i}, with first slot offset 0. Value?"
+  },
+  {
+    "answer_type": "boolean",
+    "domain": "Programming",
+    "gold": "(a>=2 and b>=2) or c<2",
+    "invariant": "Override reading {c}; sensors {a}, {b}. Is override below 2 OR both sensors at least 2?",
+    "labels": [
+      "operator swap",
+      "negation omitted",
+      "wrong precedence",
+      "replace conjunction"
+    ],
+    "level": "intermediate",
+    "mutants": [
+      "(a>=2 or b>=2) and c<2",
+      "(a>=2 and b>=2) or c>=2",
+      "a>=2 and (b>=2 or c<2)",
+      "a>=2 or b>=2 or c<2"
+    ],
+    "name": "boolean_logic",
+    "prompt": "Values {a}, {b}, {c}; true means value >= 2. Evaluate (A AND B) OR NOT C.",
+    "ranges": {
+      "a": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "b": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "c": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "transfer": "An alarm activates when both readings {a},{b} are >=2, or when override reading {c} is below 2. Is active?"
+  },
+  {
+    "answer_type": "integer",
+    "domain": "Programming",
+    "gold": "a**n*x+b*(a**n-1)//(a-1)",
+    "invariant": "Apply multiply-by-{a} then add-{b} for {n} rounds starting at {x}. Final value?",
+    "labels": [
+      "linear addition",
+      "multiply once",
+      "one fewer round",
+      "add once"
+    ],
+    "level": "advanced",
+    "mutants": [
+      "a**n*x+b*n",
+      "a*x+b*n",
+      "a**(n-1)*x+b*(a**(n-1)-1)//(a-1)",
+      "a**n*x+b"
+    ],
+    "name": "recurrence_steps",
+    "prompt": "Start x={x}. Repeat x={a}*x+{b} exactly {n} times. Final x?",
+    "ranges": {
+      "a": [
+        2,
+        3,
+        4
+      ],
+      "b": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "n": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "x": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "transfer": "A recurrence begins at {x}; each round multiplies by {a} then adds {b}. After {n} rounds?"
+  },
+  {
+    "answer_type": "rational",
+    "domain": "Quantitative reasoning",
+    "gold": "F(x*(100-p),100)",
+    "invariant": "Of {x} units, {p}% is removed; report the amount left.",
+    "labels": [
+      "removed amount",
+      "percent as units",
+      "wrong sign",
+      "fraction only"
+    ],
+    "level": "foundation",
+    "mutants": [
+      "F(x*p,100)",
+      "F(x-p,1)",
+      "F(x*(100+p),100)",
+      "F(100-p,100)"
+    ],
+    "name": "percentage_remaining",
+    "prompt": "Remove {p}% from {x}. Remaining amount? Give exact fraction or integer.",
+    "ranges": {
+      "p": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25
+      ],
+      "x": [
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40
+      ]
+    },
+    "transfer": "A reservoir holds {x} units; {p}% drains. What remains exactly?"
+  },
+  {
+    "answer_type": "rational",
+    "domain": "Quantitative reasoning",
+    "gold": "F(a*m+b*n,m+n)",
+    "invariant": "Combine {n} observations of {b} and {m} of {a}. Mean?",
+    "labels": [
+      "unweighted",
+      "divide groups",
+      "swap weights",
+      "omit weights"
+    ],
+    "level": "intermediate",
+    "mutants": [
+      "F(a+b,2)",
+      "F(a*m+b*n,2)",
+      "F(a*n+b*m,m+n)",
+      "F(a+b,m+n)"
+    ],
+    "name": "weighted_mean",
+    "prompt": "Mean of {m} copies of {a} and {n} copies of {b}?",
+    "ranges": {
+      "a": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "b": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "m": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "n": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "transfer": "Group A has {m} scores of {a}; group B has {n} scores of {b}. Combined mean?"
+  },
+  {
+    "answer_type": "rational",
+    "domain": "Quantitative reasoning",
+    "gold": "F(x*(100-p)*(100-q),10000)",
+    "invariant": "Apply sequential discounts of {p}% and {q}% to initial price {x}. Final exact amount?",
+    "labels": [
+      "add percentages",
+      "second only",
+      "first only",
+      "second increase"
+    ],
+    "level": "intermediate",
+    "mutants": [
+      "F(x*(100-p-q),100)",
+      "F(x*(100-q),100)",
+      "F(x*(100-p),100)",
+      "F(x*(100-p)*(100+q),10000)"
+    ],
+    "name": "two_discounts",
+    "prompt": "Price {x}; discount {p}% then {q}% of the reduced price. Final price?",
+    "ranges": {
+      "p": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "q": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "x": [
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45
+      ]
+    },
+    "transfer": "A ticket costs {x}; first reduce by {p}%, then apply {q}% off remaining amount. Final?"
+  },
+  {
+    "answer_type": "rational",
+    "domain": "Quantitative reasoning",
+    "gold": "F(x*n,t)",
+    "invariant": "At constant rate {x} units per {t} minutes, total for {n} minutes?",
+    "labels": [
+      "invert time ratio",
+      "wrong divisor",
+      "add values",
+      "omit original duration"
+    ],
+    "level": "foundation",
+    "mutants": [
+      "F(x*t,n)",
+      "F(x,n)",
+      "F(x+t+n,1)",
+      "F(x*n,1)"
+    ],
+    "name": "unit_rate",
+    "prompt": "A process makes {x} items in {t} minutes at constant rate. Output in {n} minutes?",
+    "ranges": {
+      "n": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "t": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "x": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ]
+    },
+    "transfer": "A pump moves {x} litres in {t} minutes; same rate for {n} minutes. Volume?"
+  },
+  {
+    "answer_type": "rational",
+    "domain": "Quantitative reasoning",
+    "gold": "F(m*n+x,n+1)",
+    "invariant": "A set of {n} observations with mean {m} receives {x}. Updated mean?",
+    "labels": [
+      "average of means",
+      "old denominator",
+      "ignore old count",
+      "extra observation"
+    ],
+    "level": "intermediate",
+    "mutants": [
+      "F(m+x,2)",
+      "F(m*n+x,n)",
+      "F(m+x,n+1)",
+      "F(m*n+x,n+2)"
+    ],
+    "name": "mean_change",
+    "prompt": "Mean of {n} values is {m}; append value {x}. New mean?",
+    "ranges": {
+      "m": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "n": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "x": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ]
+    },
+    "transfer": "A team has {n} scores averaging {m}; a new score {x} joins. New mean?"
+  },
+  {
+    "answer_type": "rational",
+    "domain": "Quantitative reasoning",
+    "gold": "F(a*b,n*m)",
+    "invariant": "Find probability of both independent successes with probabilities {a}/{n}, {b}/{m}.",
+    "labels": [
+      "add",
+      "pool counts",
+      "complement second",
+      "choose larger"
+    ],
+    "level": "intermediate",
+    "mutants": [
+      "F(a,n)+F(b,m)",
+      "F(a+b,n+m)",
+      "F(a,n)*F(m-b,m)",
+      "max(F(a,n),F(b,m))"
+    ],
+    "name": "probability_both",
+    "prompt": "Independent events A and B have probabilities {a}/{n} and {b}/{m}. Probability both?",
+    "ranges": {
+      "a": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "b": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "m": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "n": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    "transfer": "Independent devices pass with chances {a}/{n} and {b}/{m}. Probability both pass?"
+  },
+  {
+    "answer_type": "rational",
+    "domain": "Quantitative reasoning",
+    "gold": "F(p*(100+r*n),100)",
+    "invariant": "No compounding: after {n} annual additions of {r}% of {p}, what is balance?",
+    "labels": [
+      "interest only",
+      "one year",
+      "compound",
+      "subtract interest"
+    ],
+    "level": "foundation",
+    "mutants": [
+      "F(p*r*n,100)",
+      "F(p*(100+r),100)",
+      "F(p*(100+r)**n,100**n)",
+      "F(p*(100-r*n),100)"
+    ],
+    "name": "simple_interest",
+    "prompt": "Principal {p}, simple annual interest {r}% for {n} years. Ending balance?",
+    "ranges": {
+      "n": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "p": [
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60
+      ],
+      "r": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    "transfer": "An account starts at {p}, adds {r}% of original principal yearly for {n} years. Balance?"
+  },
+  {
+    "answer_type": "rational",
+    "domain": "Quantitative reasoning",
+    "gold": "F(a,a+b)",
+    "invariant": "Among {a}+{b} flagged cases, {a} have condition; {c} other affected cases were missed. Fraction affected among flags?",
+    "labels": [
+      "reverse conditional",
+      "all listed",
+      "false positive fraction",
+      "wrong denominator"
+    ],
+    "level": "advanced",
+    "mutants": [
+      "F(a,a+c)",
+      "F(a,a+b+c)",
+      "F(b,a+b)",
+      "F(a,b+c)"
+    ],
+    "name": "bayes_count",
+    "prompt": "Of observations, {a} are positive with condition, {b} positive without condition, {c} negative with condition. P(condition | positive)?",
+    "ranges": {
+      "a": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "b": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "c": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    "transfer": "A screen flags {a} affected and {b} unaffected cases; misses {c} affected. Among flags, fraction affected?"
+  },
+  {
+    "answer_type": "rational",
+    "domain": "Data science",
+    "gold": "F(tp,tp+fp)",
+    "invariant": "Given {fp} false alarms, {tp} true alerts and {fn} misses, precision?",
+    "labels": [
+      "recall denominator",
+      "include misses",
+      "false discovery",
+      "exclude true positives"
+    ],
+    "level": "foundation",
+    "mutants": [
+      "F(tp,tp+fn)",
+      "F(tp,tp+fp+fn)",
+      "F(fp,tp+fp)",
+      "F(tp,fp+fn)"
+    ],
+    "name": "precision",
+    "prompt": "TP={tp}, FP={fp}, FN={fn}; compute precision.",
+    "ranges": {
+      "fn": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "fp": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "tp": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ]
+    },
+    "transfer": "Of alerts, {tp} are real positives and {fp} false alarms; {fn} actual positives were missed. Fraction of alerts correct?"
+  },
+  {
+    "answer_type": "rational",
+    "domain": "Data science",
+    "gold": "F(tp,tp+fn)",
+    "invariant": "Given {fn} missed positives and {tp} detected positives, plus {fp} false alarms, recall?",
+    "labels": [
+      "precision",
+      "include false alarms",
+      "miss rate",
+      "wrong denominator"
+    ],
+    "level": "foundation",
+    "mutants": [
+      "F(tp,tp+fp)",
+      "F(tp,tp+fp+fn)",
+      "F(fn,tp+fn)",
+      "F(tp,fp+fn)"
+    ],
+    "name": "recall",
+    "prompt": "TP={tp}, FP={fp}, FN={fn}; compute recall.",
+    "ranges": {
+      "fn": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "fp": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "tp": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ]
+    },
+    "transfer": "Among actual incidents, {tp} caught, {fn} missed; {fp} false alarms. Fraction of actual incidents caught?"
+  },
+  {
+    "answer_type": "rational",
+    "domain": "Data science",
+    "gold": "F(tn,tn+fp)",
+    "invariant": "Given {fp} false positives, {tn} true negatives and {fn} false negatives, specificity?",
+    "labels": [
+      "negative predictive denominator",
+      "false-positive rate",
+      "include false negatives",
+      "wrong denominator"
+    ],
+    "level": "intermediate",
+    "mutants": [
+      "F(tn,tn+fn)",
+      "F(fp,tn+fp)",
+      "F(tn,tn+fp+fn)",
+      "F(tn,fp+fn)"
+    ],
+    "name": "specificity",
+    "prompt": "TN={tn}, FP={fp}, FN={fn}; compute specificity.",
+    "ranges": {
+      "fn": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "fp": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "tn": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ]
+    },
+    "transfer": "Among benign samples, {tn} rejected and {fp} falsely flagged; {fn} positives missed. Fraction benign correctly rejected?"
+  },
+  {
+    "answer_type": "rational",
+    "domain": "Data science",
+    "gold": "F(tp+tn,tp+tn+fp+fn)",
+    "invariant": "From {tn} true negatives, {tp} true positives, {fn} false negatives and {fp} false positives, find overall accuracy.",
+    "labels": [
+      "precision",
+      "omit misses",
+      "correct/error ratio",
+      "error rate"
+    ],
+    "level": "foundation",
+    "mutants": [
+      "F(tp,tp+fp)",
+      "F(tp+tn,tp+tn+fp)",
+      "F(tp+tn,fp+fn)",
+      "F(fp+fn,tp+tn+fp+fn)"
+    ],
+    "name": "accuracy",
+    "prompt": "TP={tp}, TN={tn}, FP={fp}, FN={fn}; compute accuracy.",
+    "ranges": {
+      "fn": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "fp": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "tn": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "tp": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    "transfer": "A classifier gets {tp} positives and {tn} negatives right, with {fp} false alerts and {fn} misses. Fraction correct?"
+  },
+  {
+    "answer_type": "rational",
+    "domain": "Data science",
+    "gold": "F(2*tp,2*tp+fp+fn)",
+    "invariant": "Given {fn} misses, {fp} false alerts and {tp} correct alerts, find F1.",
+    "labels": [
+      "arithmetic mean",
+      "Jaccard",
+      "precision only",
+      "omit factor in denominator"
+    ],
+    "level": "advanced",
+    "mutants": [
+      "(F(tp,tp+fp)+F(tp,tp+fn))/2",
+      "F(tp,tp+fp+fn)",
+      "F(tp,tp+fp)",
+      "F(2*tp,tp+fp+fn)"
+    ],
+    "name": "f1",
+    "prompt": "TP={tp}, FP={fp}, FN={fn}; F1 score?",
+    "ranges": {
+      "fn": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "fp": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "tp": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ]
+    },
+    "transfer": "A detector catches {tp} incidents, makes {fp} false alerts and misses {fn}. Compute F1."
+  },
+  {
+    "answer_type": "integer",
+    "domain": "Data science",
+    "gold": "fp*a+fn*b",
+    "invariant": "Multiply {fn} misses by {b} and {fp} false alarms by {a}, and calculate total loss.",
+    "labels": [
+      "swap costs",
+      "double count",
+      "ignore misses",
+      "uniform false-positive cost"
+    ],
+    "level": "advanced",
+    "mutants": [
+      "fp*b+fn*a",
+      "(fp+fn)*(a+b)",
+      "fp*a",
+      "(fp+fn)*a"
+    ],
+    "name": "cost_sensitive",
+    "prompt": "FP={fp} at cost {a} each; FN={fn} at cost {b} each. Total error cost?",
+    "ranges": {
+      "a": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "b": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "fn": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "fp": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    "transfer": "False alarms ({fp}) cost {a} each, missed incidents ({fn}) cost {b} each. Total cost?"
+  },
+  {
+    "answer_type": "integer",
+    "domain": "Data science",
+    "gold": "int(a>=t)+int(b>=t)+int(c>=t)+int(d>=t)",
+    "invariant": "For scores [{d},{c},{b},{a}], count cases with score at least {t}.",
+    "labels": [
+      "strict boundary",
+      "invert threshold",
+      "sum scores",
+      "omit case"
+    ],
+    "level": "intermediate",
+    "mutants": [
+      "int(a>t)+int(b>t)+int(c>t)+int(d>t)",
+      "int(a<t)+int(b<t)+int(c<t)+int(d<t)",
+      "a+b+c+d",
+      "int(a>=t)+int(b>=t)+int(c>=t)"
+    ],
+    "name": "threshold_predictions",
+    "prompt": "Scores [{a},{b},{c},{d}]; predict positive when score >= {t}. Number predicted positive?",
+    "ranges": {
+      "a": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "b": [
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "c": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "d": [
+        7,
+        8,
+        9,
+        10
+      ],
+      "t": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    "transfer": "Four cases have scores {a},{b},{c},{d}; an alarm triggers at or above {t}. How many alarms?"
+  },
+  {
+    "answer_type": "categorical",
+    "domain": "Data science",
+    "gold": "'A' if (a,c)<=(b,d) else 'B'",
+    "invariant": "B has error {b}, cost {d}; A error {a}, cost {c}. Minimise validation error, break ties by cost then A.",
+    "labels": [
+      "tie ignores cost",
+      "cost first",
+      "maximize error",
+      "add incomparable values"
+    ],
+    "level": "advanced",
+    "mutants": [
+      "'A' if a<=b else 'B'",
+      "'A' if (c,a)<=(d,b) else 'B'",
+      "'A' if (a,c)>=(b,d) else 'B'",
+      "'A' if (a+c)<=(b+d) else 'B'"
+    ],
+    "name": "model_selection",
+    "prompt": "Model A validation error {a}, cost {c}; model B validation error {b}, cost {d}. Choose lower error; tie choose lower cost; exact tie A. Answer A or B.",
+    "ranges": {
+      "a": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "b": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "c": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "d": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "transfer": "Two classifiers have error/cost A=({a},{c}), B=({b},{d}). Prefer lower error, then lower cost, then A. Select."
+  },
+  {
+    "answer_type": "boolean",
+    "domain": "Cybersecurity",
+    "gold": "r>=2 and m>=2 and d==0",
+    "invariant": "Block count {d}, role level {r}, factors {m}. Access requires zero blocks, level >=2 and factors >=2. Granted?",
+    "labels": [
+      "OR checks",
+      "ignore block",
+      "OR override",
+      "invert block"
+    ],
+    "level": "foundation",
+    "mutants": [
+      "r>=2 or m>=2",
+      "r>=2 and m>=2",
+      "r>=2 and (m>=2 or d==0)",
+      "r>=2 and m>=2 and d>0"
+    ],
+    "name": "access_policy",
+    "prompt": "Toy policy grants access iff role level {r} >=2, verified factors {m} >=2, block count {d}=0. Granted?",
+    "ranges": {
+      "d": [
+        0,
+        1,
+        2
+      ],
+      "m": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "r": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "transfer": "A portal requires role level at least 2, at least 2 verified factors, and no blocks. Given {r},{m},{d}, granted?"
+  },
+  {
+    "answer_type": "integer",
+    "domain": "Cybersecurity",
+    "gold": "i-b",
+    "invariant": "Backup hour {b}, failure hour {i}, restoration duration {r}. Elapsed time from backup to failure?",
+    "labels": [
+      "include restore duration",
+      "RTO confusion",
+      "absolute incident time",
+      "subtract restore"
+    ],
+    "level": "foundation",
+    "mutants": [
+      "i-b+r",
+      "r",
+      "i",
+      "i-r"
+    ],
+    "name": "recovery_lag",
+    "prompt": "Incident at hour {i}; last recoverable backup at hour {b}; recovery duration {r} hours. Possible data-loss window in hours?",
+    "ranges": {
+      "b": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "i": [
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ],
+      "r": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    "transfer": "A service fails at {i}; saved state from {b}; restoration takes {r} hours. How old was the saved state at failure?"
+  },
+  {
+    "answer_type": "integer",
+    "domain": "Cybersecurity",
+    "gold": "d+c+v",
+    "invariant": "Three sequential durations are {d}, {c}, {v} minutes. Total completion time?",
+    "labels": [
+      "omit detection",
+      "assume parallel",
+      "omit containment",
+      "omit restore"
+    ],
+    "level": "foundation",
+    "mutants": [
+      "c+v",
+      "max(d,c,v)",
+      "d+v",
+      "d+c"
+    ],
+    "name": "restore_total",
+    "prompt": "Sequential detect={d}, contain={c}, restore={v} minutes. Time from incident to completed restoration?",
+    "ranges": {
+      "c": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "d": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "v": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    "transfer": "An incident response completes detection in {d}, containment in {c}, and restoration in {v} minutes, sequentially. Total?"
+  },
+  {
+    "answer_type": "categorical",
+    "domain": "Cybersecurity",
+    "gold": "'high' if l*i>=t else 'low'",
+    "invariant": "Threshold {t}; multiply impact {i} by likelihood {l}. High if at least threshold, otherwise low.",
+    "labels": [
+      "strict threshold",
+      "sum risk",
+      "invert category",
+      "max risk component"
+    ],
+    "level": "intermediate",
+    "mutants": [
+      "'high' if l*i>t else 'low'",
+      "'high' if l+i>=t else 'low'",
+      "'low' if l*i>=t else 'high'",
+      "'high' if max(l,i)>=t else 'low'"
+    ],
+    "name": "risk_tier",
+    "prompt": "Toy risk score=likelihood {l}\u00d7impact {i}; high if score >= {t}, else low. Answer high/low.",
+    "ranges": {
+      "i": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "l": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "t": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    "transfer": "A training risk matrix rates likelihood {l}, impact {i}. Classify high at product \u2265 {t}; otherwise low."
+  },
+  {
+    "answer_type": "integer",
+    "domain": "Cybersecurity",
+    "gold": "a & b",
+    "invariant": "Using three-bit masks {b} and {a}, keep only permission bits present in both. Decimal?",
+    "labels": [
+      "union",
+      "exclusive-or",
+      "first only",
+      "second only"
+    ],
+    "level": "intermediate",
+    "mutants": [
+      "a | b",
+      "a ^ b",
+      "a",
+      "b"
+    ],
+    "name": "permission_intersection",
+    "prompt": "Two 3-bit permission masks {a} and {b}, decimal notation. Effective rights = bitwise AND. Give decimal mask.",
+    "ranges": {
+      "a": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "b": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    "transfer": "A service enforces both policy masks {a} and {b} over read/write/execute bits. Decimal effective mask?"
+  },
+  {
+    "answer_type": "boolean",
+    "domain": "Cybersecurity",
+    "gold": "2*v>n",
+    "invariant": "For {n} members, decide whether {v} votes are more than half.",
+    "labels": [
+      "non-strict majority",
+      "unanimity",
+      "fixed minimum",
+      "reverse comparison"
+    ],
+    "level": "intermediate",
+    "mutants": [
+      "2*v>=n",
+      "v>=n",
+      "v>=2",
+      "2*v<n"
+    ],
+    "name": "quorum",
+    "prompt": "A quorum requires strictly more than half of {n} members. {v} votes received. Quorum? (If votes exceed members, disregard item.)",
+    "ranges": {
+      "n": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "v": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    "transfer": "A replicated service has {n} members and {v} votes. Requires a strict majority. Is quorum reached?"
+  },
+  {
+    "answer_type": "integer",
+    "domain": "Cybersecurity",
+    "gold": "x*h*d*r",
+    "invariant": "For {r} total copies, store {d} days \u00d7 {h} active hours/day \u00d7 {x} MB/hour. Required MB?",
+    "labels": [
+      "ignore copies",
+      "ignore active hours",
+      "always 24 hours",
+      "extra original copy"
+    ],
+    "level": "intermediate",
+    "mutants": [
+      "x*h*d",
+      "x*d*r",
+      "x*24*d*r",
+      "x*h*d*(r+1)"
+    ],
+    "name": "log_retention",
+    "prompt": "A log source writes {x} MB/hour for {h} hours/day, retained {d} days, {r} identical copies total. Storage MB?",
+    "ranges": {
+      "d": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "h": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "r": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "x": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    "transfer": "An audit collector ingests {x} MB per active hour, {h} hours each day, keeps {d} days in {r} identical copies. MB?"
+  },
+  {
+    "answer_type": "categorical",
+    "domain": "Cybersecurity",
+    "gold": "'overloaded' if a+b>n*c else 'within'",
+    "invariant": "Team capacity is {n}\u00d7{c} alerts/hour; demand is {b}+{a}. overloaded if strictly greater, else within.",
+    "labels": [
+      "boundary",
+      "ignore smaller source",
+      "add resource counts",
+      "invert and omit team"
+    ],
+    "level": "advanced",
+    "mutants": [
+      "'overloaded' if a+b>=n*c else 'within'",
+      "'overloaded' if max(a,b)>n*c else 'within'",
+      "'overloaded' if a+b>n+c else 'within'",
+      "'overloaded' if a+b<c else 'within'"
+    ],
+    "name": "alert_capacity",
+    "prompt": "Two sources emit {a} and {b} alerts/hour. Team has {n} analysts at {c} alerts/hour each. Is workload strictly above capacity? Answer overloaded/within.",
+    "ranges": {
+      "a": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "b": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "c": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "n": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    "transfer": "SOC receives {a}+{b} alerts per hour; {n} analysts each handle {c} per hour. Classify overloaded only when demand exceeds capacity."
+  }
+]

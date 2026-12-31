@@ -1,0 +1,232 @@
+{
+  "bootstrap": {
+    "all_detect_max_change": {
+      "delta_pp": 6.34765625,
+      "hi": 8.7890625,
+      "lo": 4.1015625
+    },
+    "all_detect_uniform": {
+      "delta_pp": 7.91015625,
+      "hi": 12.01171875,
+      "lo": 4.58984375
+    },
+    "dev_detect_max_change": {
+      "delta_pp": 7.552083333333333,
+      "hi": 10.546875,
+      "lo": 4.817708333333333
+    },
+    "dev_detect_uniform": {
+      "delta_pp": 9.244791666666666,
+      "hi": 13.28125,
+      "lo": 5.859374999999999
+    },
+    "holdout_detect_max_change": {
+      "delta_pp": 2.734375,
+      "hi": 5.078125,
+      "lo": 0.78125
+    },
+    "holdout_detect_uniform": {
+      "delta_pp": 3.90625,
+      "hi": 9.375,
+      "lo": 0.390625
+    },
+    "profile_pairs_max_change": {
+      "delta_pp": 3.515625,
+      "hi": 5.546875,
+      "lo": 1.875
+    },
+    "profile_pairs_uniform": {
+      "delta_pp": 5.15625,
+      "hi": 8.359375,
+      "lo": 2.65625
+    }
+  },
+  "by_domain": {
+    "Cybersecurity": {
+      "anchor_only": {
+        "all_detect": 173,
+        "dev_detect": 124,
+        "families": 64,
+        "holdout_detect": 49,
+        "profile_pairs": 433
+      },
+      "diagnostic": {
+        "all_detect": 230,
+        "dev_detect": 166,
+        "families": 64,
+        "holdout_detect": 64,
+        "profile_pairs": 562
+      },
+      "max_change": {
+        "all_detect": 209,
+        "dev_detect": 146,
+        "families": 64,
+        "holdout_detect": 63,
+        "profile_pairs": 546
+      },
+      "uniform": {
+        "all_detect": 207,
+        "dev_detect": 144,
+        "families": 64,
+        "holdout_detect": 63,
+        "profile_pairs": 543
+      }
+    },
+    "Data science": {
+      "anchor_only": {
+        "all_detect": 211,
+        "dev_detect": 163,
+        "families": 64,
+        "holdout_detect": 48,
+        "profile_pairs": 560
+      },
+      "diagnostic": {
+        "all_detect": 240,
+        "dev_detect": 186,
+        "families": 64,
+        "holdout_detect": 54,
+        "profile_pairs": 614
+      },
+      "max_change": {
+        "all_detect": 225,
+        "dev_detect": 174,
+        "families": 64,
+        "holdout_detect": 51,
+        "profile_pairs": 591
+      },
+      "uniform": {
+        "all_detect": 229,
+        "dev_detect": 175,
+        "families": 64,
+        "holdout_detect": 54,
+        "profile_pairs": 598
+      }
+    },
+    "Programming": {
+      "anchor_only": {
+        "all_detect": 154,
+        "dev_detect": 120,
+        "families": 64,
+        "holdout_detect": 34,
+        "profile_pairs": 417
+      },
+      "diagnostic": {
+        "all_detect": 233,
+        "dev_detect": 179,
+        "families": 64,
+        "holdout_detect": 54,
+        "profile_pairs": 583
+      },
+      "max_change": {
+        "all_detect": 212,
+        "dev_detect": 160,
+        "families": 64,
+        "holdout_detect": 52,
+        "profile_pairs": 548
+      },
+      "uniform": {
+        "all_detect": 196,
+        "dev_detect": 150,
+        "families": 64,
+        "holdout_detect": 46,
+        "profile_pairs": 504
+      }
+    },
+    "Quantitative reasoning": {
+      "anchor_only": {
+        "all_detect": 243,
+        "dev_detect": 180,
+        "families": 64,
+        "holdout_detect": 63,
+        "profile_pairs": 616
+      },
+      "diagnostic": {
+        "all_detect": 256,
+        "dev_detect": 192,
+        "families": 64,
+        "holdout_detect": 64,
+        "profile_pairs": 640
+      },
+      "max_change": {
+        "all_detect": 248,
+        "dev_detect": 185,
+        "families": 64,
+        "holdout_detect": 63,
+        "profile_pairs": 624
+      },
+      "uniform": {
+        "all_detect": 246,
+        "dev_detect": 183,
+        "families": 64,
+        "holdout_detect": 63,
+        "profile_pairs": 622
+      }
+    }
+  },
+  "checks": {
+    "contrast_changed": 256,
+    "invariant_equal": 256,
+    "oracle_agree": 1792,
+    "phase_parameters_distinct": 256,
+    "schema": 1792
+  },
+  "digests": {
+    "candidate_choices.jsonl": "9268cbad535da8759e36d77adc47b660ce0861a622c33cb13fb846183318ddca",
+    "stress_tests.jsonl": "1344bde1b88ca1e9db5fc1d15f9cf7946b3d648bed6412c5131ae7fc7a98aafc",
+    "tasks.jsonl": "0282366c3e40e443318e39077f7d680358c2c635ff361e8b35dca6c1d79dc121"
+  },
+  "domain_items": {
+    "Cybersecurity": 448,
+    "Data science": 448,
+    "Programming": 448,
+    "Quantitative reasoning": 448
+  },
+  "families": 256,
+  "items": 1792,
+  "levels": {
+    "advanced": 336,
+    "foundation": 728,
+    "intermediate": 728
+  },
+  "pool_max": 55,
+  "pool_median": 16,
+  "pool_min": 1,
+  "seed": 20261231,
+  "strategies": {
+    "anchor_only": {
+      "all_detect": 781,
+      "dev_detect": 587,
+      "families": 256,
+      "holdout_detect": 194,
+      "profile_pairs": 2026
+    },
+    "diagnostic": {
+      "all_detect": 959,
+      "dev_detect": 723,
+      "families": 256,
+      "holdout_detect": 236,
+      "profile_pairs": 2399
+    },
+    "max_change": {
+      "all_detect": 894,
+      "dev_detect": 665,
+      "families": 256,
+      "holdout_detect": 229,
+      "profile_pairs": 2309
+    },
+    "uniform": {
+      "all_detect": 878,
+      "dev_detect": 652,
+      "families": 256,
+      "holdout_detect": 226,
+      "profile_pairs": 2267
+    }
+  },
+  "templates": 32,
+  "types": {
+    "boolean": 224,
+    "categorical": 168,
+    "integer": 672,
+    "rational": 728
+  }
+}

@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "Please cite this artifact and its accompanying journal manuscript."
+title: "LearnGap-Bench: Counterfactual Assessment Design for AI-Assisted Performance and Independent Learning"
+authors:
+  - name: "Mujeeb Ur Rehman"
+    affiliation: "School of Computer Science and Informatics, De Montfort University"
+version: "0.5"
+type: software

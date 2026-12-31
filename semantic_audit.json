@@ -1,0 +1,135 @@
+{
+  "agreements": 36605,
+  "disagreements": [],
+  "templates": {
+    "access_policy": {
+      "agreed": 48,
+      "evaluated": 48
+    },
+    "accuracy": {
+      "agreed": 2916,
+      "evaluated": 2916
+    },
+    "alert_capacity": {
+      "agreed": 3402,
+      "evaluated": 3402
+    },
+    "array_index": {
+      "agreed": 1250,
+      "evaluated": 1250
+    },
+    "bayes_count": {
+      "agreed": 512,
+      "evaluated": 512
+    },
+    "boolean_logic": {
+      "agreed": 64,
+      "evaluated": 64
+    },
+    "branch_update": {
+      "agreed": 1750,
+      "evaluated": 1750
+    },
+    "cost_sensitive": {
+      "agreed": 1225,
+      "evaluated": 1225
+    },
+    "f1": {
+      "agreed": 704,
+      "evaluated": 704
+    },
+    "floor_division": {
+      "agreed": 102,
+      "evaluated": 102
+    },
+    "log_retention": {
+      "agreed": 1372,
+      "evaluated": 1372
+    },
+    "mean_change": {
+      "agreed": 960,
+      "evaluated": 960
+    },
+    "model_selection": {
+      "agreed": 1296,
+      "evaluated": 1296
+    },
+    "modulo_test": {
+      "agreed": 70,
+      "evaluated": 70
+    },
+    "nested_iterations": {
+      "agreed": 108,
+      "evaluated": 108
+    },
+    "percentage_remaining": {
+      "agreed": 441,
+      "evaluated": 441
+    },
+    "permission_intersection": {
+      "agreed": 64,
+      "evaluated": 64
+    },
+    "precision": {
+      "agreed": 832,
+      "evaluated": 832
+    },
+    "probability_both": {
+      "agreed": 625,
+      "evaluated": 625
+    },
+    "quorum": {
+      "agreed": 29,
+      "evaluated": 29
+    },
+    "range_count": {
+      "agreed": 180,
+      "evaluated": 180
+    },
+    "recall": {
+      "agreed": 832,
+      "evaluated": 832
+    },
+    "recovery_lag": {
+      "agreed": 1215,
+      "evaluated": 1215
+    },
+    "recurrence_steps": {
+      "agreed": 240,
+      "evaluated": 240
+    },
+    "restore_total": {
+      "agreed": 512,
+      "evaluated": 512
+    },
+    "risk_tier": {
+      "agreed": 300,
+      "evaluated": 300
+    },
+    "simple_interest": {
+      "agreed": 1435,
+      "evaluated": 1435
+    },
+    "specificity": {
+      "agreed": 832,
+      "evaluated": 832
+    },
+    "threshold_predictions": {
+      "agreed": 4000,
+      "evaluated": 4000
+    },
+    "two_discounts": {
+      "agreed": 6656,
+      "evaluated": 6656
+    },
+    "unit_rate": {
+      "agreed": 833,
+      "evaluated": 833
+    },
+    "weighted_mean": {
+      "agreed": 1800,
+      "evaluated": 1800
+    }
+  },
+  "total": 36605
+}

@@ -1,0 +1,18 @@
+{
+  "conflicting_gold_prompt_strings": 0,
+  "distinct_prompt_strings": 1717,
+  "expected_uniform_counts": {
+    "all_detect": 888.118325430608,
+    "dev_detect": 661.339404638563,
+    "holdout_detect": 226.77892079204503,
+    "profile_pairs": 2279.8241270821804
+  },
+  "expected_uniform_percent": {
+    "all_detect": 86.73030521783282,
+    "dev_detect": 86.11190164564623,
+    "holdout_detect": 88.58551593439259,
+    "profile_pairs": 89.05562996414767
+  },
+  "median_candidate_pool_size": 16.0,
+  "repeated_prompt_records": 75
+}
