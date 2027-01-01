@@ -13,7 +13,9 @@
 
 ## Permanent release
 - Check submission anonymity, data/code ownership, and applicable policies.
-- Package this versioned code/data archive with a persistent repository record and suitable reuse licence selected by the authors. Ensure the DOI resolves before inserting it into a manuscript.
-- Citation metadata identifies Mujeeb Ur Rehman, De Montfort University, as manuscript author. Confirm submission anonymity requirements and add the assigned DOI after deposition.
+- Keep the original release and any extended analysis separately versioned. Confirm suitable reuse licensing before wider release. Only include a persistent identifier if one has actually been assigned.
 - Preserve this archive with manifest, requirements and verified results. Pin environment versions and archive corrected releases under new versions.
 - Disclose the finite public fixture, repeated prompt strings and restrictions on protected assessment use.
+
+## Strengthened deterministic analysis
+Core analysis results are preserved. New exact one-edit rotation independently reproduces the prior uniform/entropy/diagnostic coverage values. The new five-seed experiment, rule-count sensitivity, 47,171-candidate expanded edit audit, seven-probe held-out sensitivity, and 5,823 independent procedural gold comparisons completed successfully. Runtime and memory measurements are machine-specific. No controlled model outcomes have yet been received. The native runner's schedule and requests were checked for paired equality except the format setting; the replay auditor was tested on a temporary software fixture of 336 events; no fixture is treated as LLM output.

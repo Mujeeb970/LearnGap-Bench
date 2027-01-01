@@ -1,0 +1,4 @@
+# v0.6 release candidate
+Consolidates the v0.5 core, robustness extensions, original 657 requests and final 336 requests. Both model studies were replayed successfully from archived data. All 12 manuscript figure PDFs are included. The complete deterministic suite and all plot scripts have not been rerun during this packaging pass; their original code and outputs are preserved. Timing outputs are machine-specific. No new inference was performed.
+
+Before publishing: retain the existing repository licence if present; no licence was found in the supplied v0.5 publication ZIP, so no new licence is asserted here. Confirm ownership and reuse terms. This named package contains CITATION.cff; do not use it for anonymous review. No DOI has been assigned or asserted. This is a local release candidate, not a published GitHub release.
